@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" role="img" aria-label="Profile photo placeholder">
+  <!-- PLACEHOLDER do retrato do cartao de ID (lanyard).
+       Troque /public/assets/profile.svg por uma foto real (jpg/png/webp)
+       e atualize o caminho em src/config/assets.ts. Proporcao vertical ~3:4. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2a2e"/>
+      <stop offset="1" stop-color="#0c0c0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="780" fill="url(#bg)"/>
+  <!-- silhueta simples (cabeca + ombros) -->
+  <g fill="#5b5b62">
+    <circle cx="300" cy="300" r="120"/>
+    <path d="M120 780 C120 560 220 470 300 470 C380 470 480 560 480 780 Z"/>
+  </g>
+  <text x="300" y="740" text-anchor="middle" font-family="monospace" font-size="22" fill="#8a8a90">your photo here</text>
+</svg>

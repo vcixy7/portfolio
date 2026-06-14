@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="About portrait placeholder">
+  <!-- PLACEHOLDER do retrato da secao About. Troque em src/config/assets.ts. -->
+  <defs>
+    <radialGradient id="ab" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#33333a"/>
+      <stop offset="1" stop-color="#0a0a0c"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#ab)"/>
+  <g fill="#5b5b62">
+    <circle cx="300" cy="250" r="110"/>
+    <path d="M150 600 C150 420 230 350 300 350 C370 350 450 420 450 600 Z"/>
+  </g>
+</svg>

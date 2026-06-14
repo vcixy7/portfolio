@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Dashboard thumbnail placeholder">
+  <rect width="800" height="500" fill="#0b0e14"/>
+  <rect x="40" y="40" width="220" height="420" rx="12" fill="#11151d"/>
+  <rect x="290" y="40" width="470" height="120" rx="12" fill="#11151d"/>
+  <rect x="290" y="180" width="225" height="280" rx="12" fill="#11151d"/>
+  <rect x="535" y="180" width="225" height="280" rx="12" fill="#11151d"/>
+  <polyline points="320,420 380,340 440,380 500,280" fill="none" stroke="#FCEE21" stroke-width="4"/>
+  <circle cx="650" cy="320" r="70" fill="none" stroke="#38BDF8" stroke-width="14" stroke-dasharray="280 120"/>
+  <text x="40" y="495" font-family="monospace" font-size="18" fill="#5b6b82">analytics dashboard</text>
+</svg>

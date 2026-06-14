@@ -1,0 +1,134 @@
+/* ===========================================================================
+   index.css  —  ESTILOS GLOBAIS + TEMA (FONTE UNICA DE VERDADE DAS CORES)
+   ---------------------------------------------------------------------------
+   ESTRUTURA:
+   1) Diretivas do Tailwind (base/components/utilities).
+   2) :root  -> TODAS as variaveis do tema (cores, fontes, grid).
+                >>> Para retematizar o site inteiro, edite SOMENTE este bloco. <<<
+   3) Estilos base do <body> e helpers reutilizaveis (.glass, .text-stroke...).
+
+   POR QUE VARIAVEIS CSS:
+   - Centralizam a identidade visual num unico lugar.
+   - O tailwind.config.js apenas "aponta" para estas variaveis, entao classes
+     como bg-background, text-accent, border-line funcionam em todo o app.
+   - Cores estao em formato "R G B" (sem virgulas) para o Tailwind aplicar
+     opacidade: ex. bg-accent/20, text-foreground/70.
+   =========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   2) TEMA — edite aqui para mudar cores, fontes e o grid de fundo.
+   --------------------------------------------------------------------------- */
+:root {
+  /* CORES (formato "R G B") --------------------------------------------------
+     Dica: use https://rgbcolorcode.com para converter um HEX em "R G B". */
+  --color-background: 5 5 5;        /* #050505 — fundo quase preto            */
+  --color-surface: 18 18 20;        /* #121214 — cards/paineis                */
+  --color-foreground: 245 245 245;  /* #F5F5F5 — texto principal              */
+  --color-muted: 150 150 155;       /* #96969B — texto secundario             */
+  --color-accent: 252 238 33;       /* #FCEE21 — AMARELO da marca (destaque)  */
+  --color-line: 255 255 255;        /* bordas: brancas + baixa opacidade      */
+
+  /* FONTES (nomes das familias carregadas no index.html) -------------------- */
+  --font-sans: "Space Grotesk";
+  --font-display: "Syne";
+  --font-mono: "JetBrains Mono";
+
+  /* GRID DE FUNDO ------------------------------------------------------------
+     Padrao de linhas finas que aparece atras das secoes. Ajuste o tamanho
+     (--grid-size) e a intensidade (a opacidade dentro do gradiente). */
+  --grid-size: 38px;
+  --grid-pattern:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+
+  /* DURACOES DE ANIMACAO GLOBAIS --------------------------------------------
+     Centralizadas para ajustar o "ritmo" do site de uma vez so. */
+  --dur-fast: 0.2s;
+  --dur-base: 0.4s;
+  --dur-slow: 0.8s;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1); /* easing "premium" */
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+   3) BASE
+   --------------------------------------------------------------------------- */
+@layer base {
+  * {
+    /* Borda padrao usa a cor de linha do tema. */
+    border-color: rgb(var(--color-line) / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth; /* navbar -> ancoras com rolagem suave */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden; /* trava qualquer overflow horizontal (sem barras) */
+  }
+
+  /* Tipografia padrao dos titulos = fonte display. */
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  /* Scrollbar estilizada (combina com o tema dark). */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--color-background)); }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-line) / 0.12);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-accent) / 0.4); }
+
+  /* Selecao de texto na cor de destaque. */
+  ::selection {
+    background: rgb(var(--color-accent) / 0.85);
+    color: rgb(var(--color-background));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   HELPERS REUTILIZAVEIS (classes utilitarias do projeto)
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Glassmorphism: superficie translucida com blur — usada nos cards/navbar. */
+  .glass {
+    background: rgb(var(--color-surface) / 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgb(var(--color-line) / 0.08);
+  }
+
+  /* Texto so com contorno (usado na 2a linha do titulo do hero). */
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--color-foreground) / 0.55);
+  }
+
+  /* Rotulo monoespacado tipo "[ AVAILABLE FOR WORK ]". */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.25em] text-muted;
+  }
+
+  /* Grid de fundo (linhas finas). Imagem + tamanho vem das variaveis de tema.
+     Definido aqui (e nao no tailwind.config) para evitar colisao de classe
+     entre background-image e background-size. */
+  .grid-bg {
+    background-image: var(--grid-pattern);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  /* Container central com largura maxima e respiro lateral responsivo. */
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+}

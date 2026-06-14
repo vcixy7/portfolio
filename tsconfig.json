@@ -1,0 +1,38 @@
+{
+  // ===========================================================================
+  // CONFIGURACAO DO TYPESCRIPT (app)
+  // O QUE FAZ: define como o TS compila/valida o codigo da pasta src.
+  // POR QUE: tipagem estatica evita bugs e documenta as estruturas de dados.
+  // COMO: "strict" liga todas as checagens; "paths" espelha o alias "@" do Vite.
+  // ===========================================================================
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Modo bundler (Vite resolve os modulos, nao o tsc) */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Checagens rigorosas = menos bugs */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Alias "@/..." apontando para "src" (igual ao vite.config.ts).
+       Sem "baseUrl" (descontinuado): no TS 5+, os "paths" resolvem em relacao
+       a este tsconfig.json, por isso usamos "./src/*". */
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

@@ -1,0 +1,16 @@
+{
+  // ===========================================================================
+  // CONFIGURACAO DO TYPESCRIPT (arquivos de build/node)
+  // O QUE FAZ: compila o proprio vite.config.ts (que roda no Node, nao no browser).
+  // POR QUE: o vite.config usa APIs do Node (path), entao precisa de outro alvo.
+  // ===========================================================================
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "strict": true
+  },
+  "include": ["vite.config.ts"]
+}
