@@ -35,6 +35,17 @@ export interface Project {
   link: string | null;
   /** Tecnologias exibidas como tags no card de detalhe. */
   tags: string[];
+  /**
+   * Texto LONGO exibido no modal de detalhes (ao clicar em "Details").
+   * E aqui que voce "fala mais sobre o projeto". Opcional: se faltar, o
+   * modal cai de volta na `description` curta. EDITE livremente.
+   */
+  details?: string;
+  /**
+   * Link opcional do repositorio (GitHub). Se preenchido, o modal mostra um
+   * botao "Ver codigo". Deixe de fora (ou null) para nao exibir.
+   */
+  repo?: string | null;
 }
 
 /** Um item da aba "Services" (o que voce oferece como dev). */

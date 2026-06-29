@@ -12,14 +12,18 @@
 //   - Pilula da URL: aparece por ultimo.
 //   - Saida: a tela inteira sobe (y: -100%) com fade -> sensacao de "cortina".
 //
-// QUANDO RODA: uma vez, no carregamento. Trava o scroll enquanto visivel.
+// QUANDO RODA: uma vez, no carregamento.
+//
+// POR QUE NAO TRAVAMOS O SCROLL AQUI: esta tela e `fixed inset-0` e cobre tudo,
+//   entao ja impede a interacao com o site atras. Travar o <body> com
+//   overflow:hidden causava TELA CONGELADA no iOS 16+ (iPhone) quando o lock nao
+//   era liberado a tempo. Sem o lock, o scroll nunca fica preso.
 // =============================================================================
 import { useEffect } from "react";
 import { motion, type Variants } from "framer-motion";
 import { Code2, User, Sparkles } from "lucide-react";
 import { content } from "@/data/content";
 import { siteConfig } from "@/config/site.config";
-import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
 // Container que escalona a entrada dos filhos.
 const container: Variants = {
@@ -40,9 +44,6 @@ const iconItem: Variants = {
 const ICONS = [Code2, User, Sparkles];
 
 export function WelcomeScreen({ onFinish }: { onFinish: () => void }) {
-  // Trava o scroll do site enquanto a intro estiver na tela.
-  useLockBodyScroll(true);
-
   // Agenda o fim da intro. O cleanup evita disparo duplicado (StrictMode).
   useEffect(() => {
     const t = setTimeout(onFinish, siteConfig.preloader.durationMs);

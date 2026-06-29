@@ -8,8 +8,8 @@
 import type { NavLink } from "@/types";
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "Inicio", href: "#home" },
+  { label: "Sobre", href: "#about" },
   { label: "Projetos", href: "#portfolio" },
   { label: "Contato", href: "#contact" },
 ];

@@ -7,11 +7,15 @@
 // ANIMACOES:
 //   - Entrada escalonada do bloco de texto (variants fadeRight/staggerContainer).
 //   - Subtitulo com efeito de digitacao (useTypingEffect) + cursor piscando.
-//   - Indicador "scroll" com leve bounce continuo (animate-bounceSoft).
+//   - Indicador "scroll": some suavemente ao rolar a pagina (useScroll) e fica
+//     escondido no celular (onde a secao e muito mais alta que a tela).
+//
+// RESPONSIVO: no mobile o TEXTO vem primeiro (seu nome/cargo aparece de cara) e
+//   o cracha fica abaixo; no desktop voltam a ficar lado a lado (texto | cracha).
 //
 // CONTEUDO: 100% vindo de content.hero (textos) e dos dados — nada chumbado.
 // =============================================================================
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ChevronRight } from "lucide-react";
 import { content } from "@/data/content";
 import { useTypingEffect } from "@/hooks/useTypingEffect";
@@ -26,6 +30,11 @@ export function Hero() {
   // Texto que "digita" os papeis em loop (Junior Programmer, Fresh Graduate...).
   const typedRole = useTypingEffect(hero.roles);
 
+  // Opacidade do indicador "scroll": 1 no topo -> 0 apos rolar ~140px.
+  // Assim ele "some ao descer" em vez de ficar parado/atrapalhando.
+  const { scrollY } = useScroll();
+  const scrollHintOpacity = useTransform(scrollY, [0, 140], [1, 0]);
+
   return (
     <section
       id="home"
@@ -34,12 +43,14 @@ export function Hero() {
       <GridBackground />
 
       <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-        {/* ----------------------- COLUNA ESQUERDA (texto) ------------------- */}
+        {/* ----------------------- COLUNA ESQUERDA (texto) -------------------
+            Sem classes de "order": no DOM o texto vem antes do cracha, entao no
+            mobile (1 coluna) ele aparece primeiro; no desktop a grid de 2 colunas
+            o mantem a esquerda naturalmente. */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate="show"
-          className="order-2 lg:order-1"
         >
           <motion.div variants={fadeRight}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>
@@ -91,19 +102,22 @@ export function Hero() {
         </motion.div>
 
         {/* ----------------------- COLUNA DIREITA (lanyard) ------------------ */}
-        <div className="order-1 lg:order-2">
+        <div>
           <Lanyard />
         </div>
       </div>
 
-      {/* Indicador de scroll (centralizado embaixo) */}
-      <a
+      {/* Indicador de scroll: escondido no celular (hidden) e visivel a partir
+          do tablet (sm:flex). A opacidade cai conforme a pagina desce -> ele
+          some ao rolar, sem ficar parado na tela. */}
+      <motion.a
         href="#about"
-        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-accent"
+        style={{ opacity: scrollHintOpacity }}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-accent sm:flex"
       >
         {content.hero.scrollHint}
         <ArrowDown className="h-4 w-4 animate-bounceSoft" />
-      </a>
+      </motion.a>
     </section>
   );
 }

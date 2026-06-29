@@ -5,10 +5,16 @@
 // HOVER: a imagem da um leve zoom e a borda do card acende.
 // IMAGENS: vem de data/projects.ts (que aponta p/ config/assets.ts) -> troca facil.
 // =============================================================================
+import { useState } from "react";
 import { ArrowUpRight, Link2Off } from "lucide-react";
 import type { Project } from "@/types";
+import { ProjectModal } from "./ProjectModal";
 
 export function ProjectCard({ project }: { project: Project }) {
+  // ESTADO: controla se o modal de detalhes deste card esta aberto.
+  // Cada card tem o seu proprio estado -> so 1 abre por vez, sem conflito.
+  const [open, setOpen] = useState(false);
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-line/10 bg-surface/40 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30">
       {/* THUMBNAIL */}
@@ -47,16 +53,23 @@ export function ProjectCard({ project }: { project: Project }) {
             </span>
           )}
 
-          <a
-            href={project.link ?? "#"}
-            target={project.link ? "_blank" : undefined}
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-line/10 px-3 py-1.5 text-[11px] text-foreground transition-colors group-hover:border-accent/40"
+          {/* "Details" agora ABRE O MODAL (em vez de ser um link direto). */}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-line/10 px-3 py-1.5 text-[11px] text-foreground transition-colors hover:border-accent/40 group-hover:border-accent/40"
           >
             Details <ArrowUpRight className="h-3 w-3" />
-          </a>
+          </button>
         </div>
       </div>
+
+      {/* MODAL de detalhes (so aparece quando `open` e true). */}
+      <ProjectModal
+        project={project}
+        open={open}
+        onClose={() => setOpen(false)}
+      />
     </article>
   );
 }

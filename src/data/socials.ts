@@ -10,7 +10,7 @@ import type { SocialLink } from "@/types";
 export const socials: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/vinicius-araujo-bb05232a9/",
+    href: "https://www.linkedin.com/in/viniciusaraujo-dev/",
     icon: Linkedin,
   },
   { label: "GitHub", href: "https://github.com/vcixy7", icon: Github },

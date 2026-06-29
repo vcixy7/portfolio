@@ -1,16 +1,7 @@
-// =============================================================================
-// data/content.ts  —  TODOS OS TEXTOS DO SITE (FONTE UNICA DE VERDADE)
-// -----------------------------------------------------------------------------
-// COMO ALTERAR TEXTOS: edite as strings aqui. Nenhum componente tem texto
-// "chumbado" — todos leem deste arquivo. Assim voce muda o conteudo sem nunca
-// mexer na logica/JSX.
-// =============================================================================
-
 export const content = {
   // -- Identidade / marca ----------------------------------------------------
   brand: {
-    name: "vincius-araujo.dev", // aparece como logo na navbar
-    /** URL exibida na pilula do preloader. */
+    name: "vincius-araujo.dev",
     url: "www.Vincius-araujo.dev",
   },
 
@@ -41,8 +32,8 @@ export const content = {
 
   // -- ABOUT -----------------------------------------------------------------
   about: {
-    eyebrow: "ABOUT ME",
-    name: ["Vinicius", "Araújo"], // cada palavra em uma linha
+    eyebrow: "SOBRE MIM",
+    name: ["Vinicius", "Araújo"],
     paragraph:
       "Olá! Sou Vinícius Araújo, desenvolvedor Front-End em formação, apaixonado por tecnologia e pela criação de experiências digitais modernas. Tenho experiência no desenvolvimento de aplicações web com React, JavaScript e TypeScript, sempre focando em desempenho, usabilidade e boas práticas. Busco oportunidades para crescer profissionalmente, contribuir com soluções inovadoras e transformar ideias em produtos digitais de qualidade.",
     quote:
@@ -91,7 +82,7 @@ export const content = {
   // -- FOOTER ----------------------------------------------------------------
   footer: {
     text: "Criado com React, Tailwind e Framer Motion.",
-    // {year} e substituido pelo ano atual em tempo de execucao.
+
     copyright: "© {year} Vinicius Araújo. Todos os direitos reservados.",
   },
 } as const;

@@ -27,7 +27,7 @@ export function Lanyard() {
   return (
     <div
       ref={containerRef}
-      className="relative h-[460px] w-full touch-none select-none sm:h-[540px]"
+      className="relative h-[460px] w-full select-none sm:h-[540px]"
     >
       {/* PINO fixo no topo (onde o cordao "prende"). */}
       <div className="absolute left-1/2 top-1 z-20 h-2 w-16 -translate-x-1/2 rounded-full bg-line/20" />
@@ -60,7 +60,9 @@ export function Lanyard() {
         ref={cardRef}
         onPointerDown={onPointerDown}
         className={cn(
-          "absolute left-0 top-0 z-10 origin-top",
+          // `touch-none` SO no cartao: arrastar o cracha nao rola a pagina, mas
+          // tocar em qualquer outro lugar da area (em volta) rola normalmente.
+          "absolute left-0 top-0 z-10 origin-top touch-none",
           isDragging ? "cursor-grabbing" : "cursor-grab",
         )}
         style={{ willChange: "transform" }}
